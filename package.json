@@ -1,0 +1,43 @@
+{
+  "name": "json-typescript-schema-validator",
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "rm -rf dist && rm -rf node_modules",
+    "build": "tsc && chmod +x dist/cli.js && cp -r dist node_modules build/ && mkdir -p build/bin && printf '#!/bin/bash\\nexec node \"$(cd \"$(dirname \"$0\")\" && pwd)/../dist/cli.js\" \"$@\"\\n' > build/bin/json-ts-validator && chmod +x build/bin/json-ts-validator",
+    "watch": "tsc -w",
+    "prepublishOnly": "npm run build && npm run test",
+    "test": "vitest run --coverage",
+    "posttest": "generate-coverage-data --language typescript"
+  },
+  "main": "./dist/validate.js",
+  "exports": {
+    ".": "./dist/validate.js",
+    "./cli": "./dist/cli.js"
+  },
+  "bin": {
+    "json-ts-validator": "./dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "!/dist/**/__tests__/*"
+  ],
+  "npm-pretty-much": {
+    "runTest": "never"
+  },
+  "dependencies": {
+    "glob": "^10.3.10",
+    "typescript": "~5.8.2",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@tsconfig/node20": "^20.1.5",
+    "@types/node": "^20.0.0",
+    "@vitest/coverage-v8": "^3.1.1",
+    "vitest": "^3.1.1"
+  }
+}
